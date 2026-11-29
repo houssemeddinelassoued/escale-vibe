@@ -1,0 +1,40 @@
+{
+  "name": "escale-vibe",
+  "version": "1.0.0",
+  "description": "Escale, réseau fictif d’espaces de coworking : dépôt fil rouge de la formation « Vibe Coding avancé pour développeurs » (Docaposte Institute).",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "api": "npm run start -w apps/api",
+    "web": "npm run dev -w apps/web",
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json",
+    "verifier-poste": "node scripts/verifier-poste.mjs",
+    "test:atelier1": "node scripts/atelier1.mjs",
+    "test:atelier2": "vitest run tests/acceptance/a2-",
+    "test:atelier3": "vitest run tests/acceptance/a3-",
+    "test:atelier4": "vitest run tests/acceptance/a4-",
+    "test:atelier5": "vitest run tests/acceptance/a5- && playwright test",
+    "test:atelier6": "vitest run tests/acceptance/a6-",
+    "test:projet": "vitest run tests/acceptance/projet-",
+    "test:e2e": "playwright test",
+    "tache:mesure": "node scripts/tache-mesure.mjs",
+    "garde": "node scripts/contrat.mjs",
+    "reprise": "node scripts/reprise.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.20.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
