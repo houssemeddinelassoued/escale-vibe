@@ -2,15 +2,15 @@
 
 Une ligne par atelier suffit. Ce journal sert aux restitutions et à votre plan d’action.
 
-Outil utilisé : …  · Modèle : …
+Outil utilisé : copilot  · Modèle :gpt-6-luna
 
 ## Atelier 1 · prototype jetable
 
-- Score `test:atelier1` : … / 8 · temps : … · tokens (ou % de contexte) : …
+- Score `test:atelier1` : 6 / 8 · temps : 64s · tokens (ou % de contexte) : 69k
 - Trois leçons :
-  1. …
-  2. …
-  3. …
+  1. il faut toujours vérifier que l’agent a bien compris la question avant de lui demander de générer du code
+  2. il est important de fournir des instructions claires et précises
+  3. les erreurs de logique peuvent être difficiles à détecter sans un bon test
 
 ## Atelier 2 · AGENTS.md mesuré
 
