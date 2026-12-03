@@ -1,4 +1,4 @@
-import { chevauche, estDateValide, trouverEspace, versInstant, type Instant } from '@escale/domain';
+import { chevauche, estDateValide, jourSemaine, trouverEspace, versInstant, type Instant } from '@escale/domain';
 import type { Contexte } from '../contexte';
 import { type Routeur, erreur, json } from '../http';
 
@@ -21,7 +21,7 @@ export function routesEspaces(r: Routeur, ctx: Contexte): void {
     const date = query.get('date');
     if (!estDateValide(date)) return erreur(400, 'DATE_INVALIDE', 'Une date valide au format AAAA-MM-JJ est requise.');
 
-    const jour = new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
+    const jour = jourSemaine(date);
     const creneaux: { debut: Instant; fin: Instant; heure: string; placesLibres: number }[] = [];
     if (espace.ouverture.jours.includes(jour)) {
       const [debutHeure, debutMinute] = espace.ouverture.debut.split(':').map(Number);

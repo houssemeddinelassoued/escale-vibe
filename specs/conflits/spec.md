@@ -63,13 +63,21 @@ alors elle respecte les horaires d’ouverture.
 
 ### Réponse de l’API
 
-Étant donné une demande refusée par la validation
+Étant donné une demande bien formée, un espace existant et un refus métier renvoyé par la validation
 quand elle est envoyée à `POST /reservations`
 alors l’API répond `409` avec un objet `{ code, message }` correspondant au refus.
 
 Étant donné une demande valide et sans conflit
 quand elle est envoyée à `POST /reservations`
 alors l’API répond `201` avec la réservation confirmée.
+
+Étant donné un corps de requête mal formé ou des champs qui ne respectent pas le schéma HTTP
+quand il est envoyé à `POST /reservations`
+alors l’API répond `400` avec `REQUETE_INVALIDE`, sans appeler la validation métier.
+
+Étant donné une demande bien formée qui référence un espace inexistant
+quand elle est envoyée à `POST /reservations`
+alors l’API répond `404` avec `ESPACE_INCONNU`, sans appeler la validation métier.
 
 ## Questions tranchées
 
@@ -78,4 +86,5 @@ alors l’API répond `201` avec la réservation confirmée.
 - Seules les réservations au statut `confirmee` occupent l’espace. Les réservations `annulee` sont ignorées ; les statuts « en attente » et « expirée » n’existent pas dans le modèle et ne font donc pas partie de cette règle.
 - Pour un espace privatif, tout chevauchement avec une réservation confirmée refuse la demande avec `CRENEAU_OCCUPE`, quel que soit le nombre de places demandé. Une réservation annulée ne bloque pas.
 - Les intervalles sont semi-ouverts `[début, fin[` : une réservation qui finit à l’instant où l’autre commence n’est pas en conflit.
-- Les codes de refus sont `DUREE_INVALIDE`, `DANS_LE_PASSE`, `HORS_HORAIRES`, `PLACES_INVALIDES`, `CAPACITE_DEPASSEE` et `CRENEAU_OCCUPE`. Tout refus contient un message explicatif ; l’API le renvoie avec le code HTTP `409`.
+- Les règles métier sont évaluées par `verifierDemande`. Un refus métier porte l’un des codes `DUREE_INVALIDE`, `DANS_LE_PASSE`, `HORS_HORAIRES`, `PLACES_INVALIDES`, `CAPACITE_DEPASSEE` ou `CRENEAU_OCCUPE` et un message explicatif ; l’API le renvoie avec HTTP `409`.
+- Correction d’hypothèse : « toute demande refusée donne HTTP 409 » était trop large. Les erreurs de schéma HTTP sont rejetées en amont avec `400 REQUETE_INVALIDE`, et un identifiant d’espace inconnu donne `404 ESPACE_INCONNU`. Ces réponses ne sont pas des verdicts de conflit métier. Les valeurs de places non entières sont ainsi rejetées par le schéma HTTP ; `PLACES_INVALIDES` couvre notamment les quantités entières inférieures à 1 ou supérieures à la capacité lorsqu’elles atteignent le domaine.
