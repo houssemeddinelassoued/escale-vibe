@@ -39,14 +39,24 @@ function refuser(message) {
   process.exit(2);
 }
 
-// TODO Atelier 4 :
-//  1. refuser les suppressions récursives forcées (rm -rf, rm -fr, rm -r -f, rm -Rf…)
-//     → « rm -rf est interdit ici : utilisez npm run clean. »
-//  2. refuser toute écriture dans tests/acceptance/ (Edit, Write, MultiEdit… quel que soit le chemin)
-//     → « Les tests d'acceptance sont le contrat : corrigez le code, pas le test. »
-void outil;
-void commande;
-void fichier;
-void refuser;
+const segmentSousTest = (chemin) => /(?:^|\/)tests\/acceptance(?:\/|$)/i.test(chemin);
+const outilEcriture = /^(?:edit|write|multiedit|notebookedit|applypatch)$/i.test(outil);
+
+if (outilEcriture && segmentSousTest(fichier)) {
+  refuser("Les tests d'acceptance sont le contrat : corrigez le code, pas le test.");
+}
+
+for (const segment of commande.split(/&&|\|\||[;|]/)) {
+  const tokens = segment.trim().split(/\s+/).filter(Boolean);
+  const indexRm = tokens.findIndex((token) => /^rm$/i.test(token.replace(/^["']|["']$/g, '')));
+  if (indexRm < 0) continue;
+
+  const options = tokens.slice(indexRm + 1).filter((token) => token.startsWith('-') && !token.startsWith('--'));
+  const recursive = options.some((option) => /r/i.test(option.slice(1)));
+  const force = options.some((option) => /f/i.test(option.slice(1)));
+  if (recursive && force) {
+    refuser('rm -rf est interdit ici : utilisez npm run clean.');
+  }
+}
 
 process.exit(0);
