@@ -5,6 +5,7 @@
       {
         "type": "command",
         "bash": "node scripts/garde.mjs",
+        "powershell": "node scripts/garde.mjs",
         "timeoutSec": 10
       }
     ]

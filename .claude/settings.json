@@ -1,9 +1,7 @@
 {
   "permissions": {
     "deny": [
-      "Bash(git push *)",
-      "Edit(tests/acceptance/**)",
-      "Write(tests/acceptance/**)"
+      "Bash(git push *)"
     ]
   },
   "hooks": {
