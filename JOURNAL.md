@@ -31,8 +31,8 @@ La ligne d’AGENTS.md la plus rentable : …
 
 ## Atelier 4 · skill et hook
 
-- La skill s’est-elle chargée sans être nommée ? … (sinon, la description réécrite : …)
-- Le hook a-t-il bloqué une vraie action pendant l’atelier ? …
+- La description de `regle-metier` a été élargie pour déclencher sans nommer la skill, avec l’exemple « ajouter un tarif / des heures creuses ». Le chargement effectif dans une session Copilot neuve n’est pas observable depuis le dépôt.
+- Le hook `scripts/garde.mjs` a refusé des événements `preToolUse` simulés pour `rm -rf tmp` et une écriture dans `tests/acceptance/` (code 2, décision `deny`). `npm run test:atelier4` : 7/7.
 
 ## Atelier 5 · MCP
 
