@@ -46,6 +46,8 @@ if (outilEcriture && segmentSousTest(fichier)) {
   refuser("Les tests d'acceptance sont le contrat : corrigez le code, pas le test.");
 }
 
+//  1. refuser les suppressions récursives forcées (rm -rf, rm -fr, rm -r -f, rm -Rf…)
+//     → « rm -rf est interdit ici : utilisez npm run clean. »
 for (const segment of commande.split(/&&|\|\||[;|]/)) {
   const tokens = segment.trim().split(/\s+/).filter(Boolean);
   const indexRm = tokens.findIndex((token) => /^rm$/i.test(token.replace(/^["']|["']$/g, '')));
